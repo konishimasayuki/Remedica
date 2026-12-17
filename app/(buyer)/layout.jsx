@@ -1,0 +1,104 @@
+"use client";
+
+import Link from "next/link";
+import { usePathname, useRouter } from "next/navigation";
+import { useEffect, useState } from "react";
+import { Icon, Logo } from "@/components/ui";
+import { LANGS } from "@/lib/data";
+import { useSession, useStore, useT } from "@/lib/store";
+
+export default function BuyerLayout({ children }) {
+  const { state, dispatch } = useStore();
+  const { t, lang } = useT();
+  const { buyer } = useSession();
+  const path = usePathname();
+  const router = useRouter();
+  const [q, setQ] = useState("");
+
+  useEffect(() => {
+    const rtl = LANGS.find((l) => l.id === lang)?.rtl;
+    document.documentElement.lang = lang;
+    document.documentElement.dir = rtl ? "rtl" : "ltr";
+    return () => {
+      document.documentElement.dir = "ltr";
+    };
+  }, [lang]);
+
+  const nav = [
+    { href: "/", icon: "home", label: t("nav_home") },
+    { href: "/items", icon: "search", label: t("nav_search") },
+    { href: "/mypage?tab=fav", icon: "heart", label: t("nav_fav") },
+    { href: "/mypage?tab=deals", icon: "chat", label: t("nav_deals") },
+    { href: buyer ? "/mypage" : "/login", icon: "user", label: buyer ? t("nav_mypage") : t("login") },
+  ];
+  const isOn = (href) => {
+    const base = href.split("?")[0];
+    return base === "/" ? path === "/" : path.startsWith(base);
+  };
+
+  return (
+    <>
+      <div className="demo-bar">
+        {t("demo_banner")}
+        <Link href="/seller">販売者管理</Link>
+        <Link href="/admin">A&amp;G管理</Link>
+      </div>
+      <header className="b-header">
+        <div className="b-header-in">
+          <div className="b-header-top">
+            <Logo href="/" />
+            <div className="row" style={{ gap: 4 }}>
+              <label className="sr-only" htmlFor="lang" style={{ position: "absolute", left: -9999 }}>
+                {t("language")}
+              </label>
+              <select id="lang" className="lang-select" value={lang} onChange={(e) => dispatch({ type: "lang", lang: e.target.value })}>
+                {LANGS.map((l) => (
+                  <option key={l.id} value={l.id}>
+                    {l.label}
+                  </option>
+                ))}
+              </select>
+              <button type="button" className="btn-icon" aria-label="Notifications" onClick={() => dispatch({ type: "toast", text: state.announcements[0]?.title })}>
+                <Icon name="bell" size={22} />
+              </button>
+            </div>
+          </div>
+          <form
+            className="b-search"
+            onSubmit={(e) => {
+              e.preventDefault();
+              router.push(`/items?q=${encodeURIComponent(q)}`);
+            }}
+          >
+            <Icon name="search" size={18} />
+            <input type="search" value={q} onChange={(e) => setQ(e.target.value)} placeholder={t("search_ph")} aria-label={t("search_ph")} />
+          </form>
+          <nav className="b-topnav" aria-label="Main">
+            {nav.map((n) => (
+              <Link key={n.href} href={n.href} className={isOn(n.href) ? "on" : ""}>
+                {n.label}
+              </Link>
+            ))}
+          </nav>
+        </div>
+      </header>
+      <main className="b-main">{children}</main>
+      <footer className="b-main" style={{ paddingTop: 0 }}>
+        <div className="row small sub" style={{ justifyContent: "center", gap: 16 }}>
+          <Link href="/terms">{t("terms")}</Link>
+          <Link href="/terms#privacy">{t("privacy")}</Link>
+          <Link href="/terms#tokushoho">{t("tokushoho")}</Link>
+          <span>© A&amp;G Kikaku Co., Ltd.</span>
+        </div>
+      </footer>
+      <nav className="b-bottomnav" aria-label="Main">
+        {nav.map((n) => (
+          <Link key={n.href} href={n.href} className={isOn(n.href) ? "on" : ""}>
+            <Icon name={n.icon} size={22} />
+            {n.label}
+          </Link>
+        ))}
+      </nav>
+    </>
+  );
+}

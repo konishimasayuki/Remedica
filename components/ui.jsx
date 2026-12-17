@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { useState } from "react";
-import { GENRES, TAGS } from "@/lib/data";
+import { GENRES, TAGS, px } from "@/lib/data";
 import { STATUS_JA, STATUS_STYLE } from "@/lib/logic";
 
 export function LogoMark({ size = 30, inverse = false }) {
@@ -66,15 +66,22 @@ const ICONS = {
 
 const TINTS = ["#E0EBFF", "#E6F4EA", "#FFF4DD", "#EEF2F7", "#F3E8FF", "#E0F2FE"];
 
-// 商品写真の代わりのプレースホルダー（Supabase Storage接続後は実写真）
-export function ItemThumb({ item, ratio = "1 / 1", label }) {
+// 商品写真。写真がない商品はジャンルのアイコンを表示（本番は Supabase Storage の写真）
+export function ItemThumb({ item, ratio = "1 / 1", label, photoIndex = 0, size = 640 }) {
+  const [broken, setBroken] = useState(false);
   const g = GENRES.find((x) => x.id === item.genre);
   const idx = (item.id || "").split("").reduce((s, c) => s + c.charCodeAt(0), 0) % TINTS.length;
+  const photo = item.photos?.[photoIndex];
+  const h = Math.round(size * 0.75);
   return (
     <div className="thumb" style={{ aspectRatio: ratio, background: TINTS[idx] }}>
-      <svg viewBox="0 0 48 48" width="42%" height="42%" fill="none" stroke="#1F6FEB" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-        {ICONS[g?.icon || "box"]}
-      </svg>
+      {photo && !broken ? (
+        <img src={px(photo, size, h)} alt="" loading="lazy" onError={() => setBroken(true)} style={{ position: "absolute", inset: 0, width: "100%", height: "100%", objectFit: "cover" }} />
+      ) : (
+        <svg viewBox="0 0 48 48" width="42%" height="42%" fill="none" stroke="#1F6FEB" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+          {ICONS[g?.icon || "box"]}
+        </svg>
+      )}
       {label ? <span className="thumb-label">{label}</span> : null}
     </div>
   );

@@ -5,7 +5,7 @@ import { ItemEditor } from "@/components/items";
 import { Forbidden } from "@/components/shell";
 import { useSession } from "@/lib/store";
 
-// 運営の出品：「A&G企画株式会社」の販売者アカウント（審査済み・手数料0%）として登録する
+// 運営の出品：「株式会社A&G企画」の販売者アカウント（審査済み・手数料0%）として登録する
 export default function AgItemEdit() {
   const { id } = useParams();
   const { admin } = useSession();

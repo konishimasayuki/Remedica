@@ -3,10 +3,10 @@
 import Link from "next/link";
 import { ItemGrid } from "@/components/buyer";
 import { ItemThumb } from "@/components/ui";
-import { DEPARTMENTS, GENRES } from "@/lib/data";
+import { DEPARTMENTS, GENRES, GENRE_PHOTO, HERO_PHOTO, px } from "@/lib/data";
 import { useStore, useT } from "@/lib/store";
 
-const TOP_GENRES = ["us", "endo", "xray", "monitor", "steril", "dental", "physio"];
+const TOP_GENRES = ["us", "xray", "monitor", "ecg", "lab", "surgery", "dental"];
 
 export default function BuyerTop() {
   const { state } = useStore();
@@ -17,6 +17,31 @@ export default function BuyerTop() {
 
   return (
     <div className="stack-lg">
+      <section className="hero">
+        <img
+          src={px(HERO_PHOTO, 1280, 720)}
+          alt=""
+          onError={(e) => {
+            e.currentTarget.style.display = "none";
+          }}
+        />
+        <div className="hero-in">
+          <span className="tag tag-accent" style={{ alignSelf: "flex-start" }}>
+            Used Medical Equipment Marketplace
+          </span>
+          <h1>{t("hero_title")}</h1>
+          <p>{t("hero_sub")}</p>
+          <div className="row">
+            <Link href="/items" className="btn btn-primary">
+              {t("nav_search")}
+            </Link>
+            <Link href="/terms#flow" className="btn btn-ghost">
+              {t("how_it_works")}
+            </Link>
+          </div>
+        </div>
+      </section>
+
       <section className="stack-sm">
         <h2>{t("by_genre")}</h2>
         <div className="genre-grid">
@@ -24,8 +49,12 @@ export default function BuyerTop() {
             const g = GENRES.find((x) => x.id === id);
             return (
               <Link key={id} href={`/items?genre=${id}`}>
-                <div style={{ width: 40 }}>
-                  <ItemThumb item={{ id, genre: id }} />
+                <div className="genre-photo">
+                  <ItemThumb
+                    item={{ id, genre: id, photos: GENRE_PHOTO[id] ? [GENRE_PHOTO[id]] : [] }}
+                    ratio="4 / 3"
+                    size={240}
+                  />
                 </div>
                 {L(g)}
               </Link>

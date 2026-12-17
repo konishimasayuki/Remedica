@@ -19,6 +19,7 @@ export default function ItemDetail() {
   const [ask, setAsk] = useState(false);
   const [askText, setAskText] = useState("");
   const [shareOpen, setShareOpen] = useState(false);
+  const [photoIdx, setPhotoIdx] = useState(0);
   const item = state.items.find((i) => i.id === id);
 
   useEffect(() => {
@@ -52,14 +53,19 @@ export default function ItemDetail() {
       <div className="detail-layout">
         <div className="stack">
           <div className="card card-tight">
-            <ItemThumb item={item} ratio="4 / 3" label={item.video ? "▶ 動作動画あり / Video" : undefined} />
+            <ItemThumb item={item} ratio="4 / 3" size={1280} photoIndex={photoIdx} label={item.video ? "▶ 動作動画あり / Video" : undefined} />
           </div>
-          <div className="photo-grid">
-            {["メイン", "側面", "背面", "付属品", "銘板"].map((p, i) => (
-              <div key={p} className="photo-slot" style={{ borderStyle: "solid", borderColor: i === 0 ? "#1F6FEB" : "#E2E8F0" }}>
-                {p}
-              </div>
+          <div className="thumb-strip">
+            {(item.photos?.length ? item.photos : [null]).map((ph, i) => (
+              <button key={ph || i} type="button" className={photoIdx === i ? "on" : ""} onClick={() => setPhotoIdx(i)} aria-label={`photo ${i + 1}`}>
+                <ItemThumb item={item} photoIndex={i} size={240} />
+              </button>
             ))}
+            {item.nameplate ? (
+              <div className="photo-slot" style={{ borderStyle: "solid", fontSize: 11 }}>
+                {t("nameplate")}
+              </div>
+            ) : null}
           </div>
         </div>
 

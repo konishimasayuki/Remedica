@@ -43,7 +43,7 @@ export default function AdminLayout({ children }) {
       sub="A&G管理"
       home="/admin"
       nav={nav}
-      user={`A&G企画株式会社｜${admin.name}（${ADMIN_ROLE_JA[r]}）`}
+      user={`株式会社A&G企画｜${admin.name}（${ADMIN_ROLE_JA[r]}）`}
       onLogout={() => {
         dispatch({ type: "adminLogout" });
         router.replace("/admin/login");

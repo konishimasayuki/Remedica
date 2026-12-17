@@ -40,6 +40,7 @@ export default function BuyerLayout({ children }) {
     <>
       <div className="demo-bar">
         {t("demo_banner")}
+        <Link href="/demo">デモの案内</Link>
         <Link href="/seller">販売者管理</Link>
         <Link href="/admin">A&amp;G管理</Link>
       </div>
@@ -88,7 +89,7 @@ export default function BuyerLayout({ children }) {
           <Link href="/terms">{t("terms")}</Link>
           <Link href="/terms#privacy">{t("privacy")}</Link>
           <Link href="/terms#tokushoho">{t("tokushoho")}</Link>
-          <span>© A&amp;G Kikaku Co., Ltd.</span>
+          <span>© A&amp;G PLANNING CO.,LTD</span>
         </div>
       </footer>
       <nav className="b-bottomnav" aria-label="Main">

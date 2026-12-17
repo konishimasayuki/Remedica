@@ -3,6 +3,7 @@
 import { useRouter, useSearchParams } from "next/navigation";
 import { Suspense, useMemo } from "react";
 import { ItemGrid } from "@/components/buyer";
+import { ItemThumb } from "@/components/ui";
 import { CONDITIONS, COUNTRIES, DEPARTMENTS, GENRES } from "@/lib/data";
 import { normalizeModel } from "@/lib/logic";
 import { useStore, useT } from "@/lib/store";
@@ -53,6 +54,12 @@ function ItemsInner() {
 
   return (
     <div className="stack">
+      {genre ? (
+        <div className="genre-banner">
+          <ItemThumb item={{ id: genre, genre }} size={1280} />
+          <h1>{L(GENRES.find((g) => g.id === genre))}</h1>
+        </div>
+      ) : null}
       <div className="row-between">
         <h1 style={{ fontSize: 20 }}>
           {q ? `“${q}”` : genre ? L(GENRES.find((g) => g.id === genre)) : dept ? L(DEPARTMENTS.find((d) => d.id === dept)) : t("nav_search")}

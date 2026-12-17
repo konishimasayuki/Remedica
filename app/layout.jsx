@@ -1,4 +1,5 @@
 import "./globals.css";
+import { Splash } from "@/components/splash";
 import { StoreProvider } from "@/lib/store";
 
 export const metadata = {
@@ -26,6 +27,7 @@ export default function RootLayout({ children }) {
         />
       </head>
       <body>
+        <Splash />
         <StoreProvider>{children}</StoreProvider>
       </body>
     </html>

@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { useState } from "react";
-import { GENRES, TAGS, px } from "@/lib/data";
+import { GENRE_PHOTO, GENRES, TAGS, px } from "@/lib/data";
 import { STATUS_JA, STATUS_STYLE } from "@/lib/logic";
 
 export function LogoMark({ size = 30, inverse = false }) {
@@ -71,7 +71,8 @@ export function ItemThumb({ item, ratio = "1 / 1", label, photoIndex = 0, size =
   const [broken, setBroken] = useState(false);
   const g = GENRES.find((x) => x.id === item.genre);
   const idx = (item.id || "").split("").reduce((s, c) => s + c.charCodeAt(0), 0) % TINTS.length;
-  const photo = item.photos?.[photoIndex];
+  // 商品写真がなければジャンルの写真（デモ用）
+  const photo = item.photos?.length ? item.photos[photoIndex] : photoIndex === 0 && !item.noGenrePhoto ? GENRE_PHOTO[item.genre] : null;
   const h = Math.round(size * 0.75);
   return (
     <div className="thumb" style={{ aspectRatio: ratio, background: TINTS[idx] }}>

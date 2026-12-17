@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useEffect, useState } from "react";
 import { COUNTRIES, LANGS } from "@/lib/data";
@@ -21,6 +22,9 @@ export default function SettingsPage() {
 
   return (
     <div className="stack" style={{ maxWidth: 640, margin: "0 auto" }}>
+      <Link href="/mypage" className="small">
+        ← {t("nav_mypage")}
+      </Link>
       <h1 style={{ fontSize: 20 }}>{t("settings")}</h1>
       <div className="card stack">
         <label className="field">
@@ -59,7 +63,7 @@ export default function SettingsPage() {
           電話 / Phone
           <input type="tel" value={form.phone} onChange={set("phone")} />
         </label>
-        <div className="stack-sm">
+        <div className="stack-sm" id="notify">
           <div className="small bold">{t("notifications")}</div>
           <label className="check">
             <input type="checkbox" defaultChecked /> メール / Email

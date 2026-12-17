@@ -6,7 +6,7 @@ import { ItemThumb } from "@/components/ui";
 import { DEPARTMENTS, GENRES, GENRE_PHOTO, HERO_PHOTO, px } from "@/lib/data";
 import { useStore, useT } from "@/lib/store";
 
-const TOP_GENRES = ["us", "xray", "monitor", "ecg", "lab", "surgery", "dental"];
+const TOP_GENRES = ["us", "endo", "xray", "monitor", "ecg", "lab", "steril", "surgery", "dental", "physio", "bed"];
 
 export default function BuyerTop() {
   const { state } = useStore();

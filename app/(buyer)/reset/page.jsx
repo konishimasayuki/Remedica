@@ -9,7 +9,7 @@ function Inner() {
   const { state, dispatch } = useStore();
   const { t } = useT();
   const router = useRouter();
-  const next = useSearchParams().get("next") || "/mypage";
+  const next = useSearchParams().get("next") || "/";
   const accounts = state.buyers
     .filter((b) => b.status === "active")
     .slice(0, 3)
